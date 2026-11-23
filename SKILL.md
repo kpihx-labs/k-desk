@@ -94,12 +94,12 @@ Shots → `/tmp/desk-proxy-shots/` · Autosave → `/tmp/desk-proxy-autosave/` �
 
 `window-close`, `clipboard-set`, `chain`, `raw` open a local browser review (OS-assigned free port, 600s fail-closed). Run them from a **tmux ops pane** so KπX can approve:
 
-1. Pick an idle pane (`tmux display-message -p -t <pane> '#{pane_current_command}'` — never send into a busy one). Prefer an idle pane of the window where the agent was launched (`k-tmux` same-window discipline); split a temporary pane there if none is free, and close it only if you created it.
-2. Arm and send:
-   ```bash
-   tmux send-keys -t <your_window>.<idle_pane> "TMUX_TIMEOUT=600 TMUX_LINES=40 desk-proxy do window-close '{\"name\":\"Calculator\"}'" Enter
+1. Pick an idle pane via `tmux_list` (never send into a busy operator pane). Prefer an idle pane of the window where the agent was launched (`k-tmux` same-window discipline); split a temporary pane via `tmux_pane({ action: "split" })` if none is free, and kill it with `tmux_pane({ action: "kill", target })` only if you created it.
+2. Send via `opencode-tmux`:
+   ```json
+   tmux_send({ "target": "<pane_id>", "command": "desk-proxy do window-close '{\"name\":\"Calculator\"}'", "timeout_s": 600, "lines": 40 })
    ```
-3. **NEVER `sleep`/poll manually, NEVER `capture-pane` yourself** — wait for automatic `<tmux-notify>` / `<tmux-armed>` (`k-tmux`).
+3. **NEVER `sleep`/poll manually, NEVER `tmux_read` in a loop** — wait for automatic `<tmux-notify>` / `<tmux-armed>` (`k-tmux`).
 4. CI / no browser: `DESK_PROXY_NO_BROWSER=1` (HITL actions will fail-closed without a reviewer — do not use them in unattended CI).
 5. **Use `raw` ONLY if no dedicated `do` action exists.**
 
