@@ -99,7 +99,7 @@ Shots → `/tmp/desk-proxy-shots/` · Autosave → `/tmp/desk-proxy-autosave/` �
    ```json
    tmux_send({ "target": "<pane_id>", "command": "desk-proxy do window-close '{\"name\":\"Calculator\"}'", "timeout_s": 600, "lines": 40 })
    ```
-3. **NEVER `sleep`/poll manually, NEVER `tmux_read` in a loop** — wait for automatic `<tmux-notify>` / `<tmux-armed>` (`k-tmux`).
+3. Wait for automatic `<tmux-notify>` / `<tmux-armed>` (`k-tmux`).
 4. CI / no browser: `DESK_PROXY_NO_BROWSER=1` (HITL actions will fail-closed without a reviewer — do not use them in unattended CI).
 5. **Use `raw` ONLY if no dedicated `do` action exists.**
 
