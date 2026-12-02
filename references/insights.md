@@ -23,3 +23,4 @@ Purpose: durable operational memory for `desk-proxy` desktop automation — redu
 ## Open Rules
 
 - After each non-trivial desk-proxy task, append any new hang, compositor quirk, or OCR false-positive pattern here.
+- Correction (2026-12-02): the legacy `TMUX_TIMEOUT`/`TMUX_LINES` env-var form is obsolete. Use first-class `tmux_send({ target, timeout_s, lines })` for HITL/elevation/curls mutations; ordinary shell execution stays native.
