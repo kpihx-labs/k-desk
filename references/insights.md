@@ -24,3 +24,4 @@ Purpose: durable operational memory for `desk-proxy` desktop automation — redu
 
 - After each non-trivial desk-proxy task, append any new hang, compositor quirk, or OCR false-positive pattern here.
 - Correction (2026-12-02): the legacy `TMUX_TIMEOUT`/`TMUX_LINES` env-var form is obsolete. Use first-class `tmux_send({ target, timeout_s, lines })` for HITL/elevation/curls mutations; ordinary shell execution stays native.
+- **2026-12-19:** `desk-proxy do screen-shot '{"window_name":"FreeFileSync"}'` can return `Ambiguous window selector` when several FFS windows exist; use full-screen `'{}'` and read the image, or crop from the returned path. `*-proxy do ...` must never be piped (`| jq`, `| head`) — the proxy guard blocks it; call it bare and read the JSON output.
