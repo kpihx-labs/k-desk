@@ -46,7 +46,7 @@ desk-proxy admin doctor
 | Optional overrides | process env `DESK_SHOT_DIR`, `DESK_INPUT_BACKEND`, `DESK_OCR_LANG`, `DESK_HITL_TIMEOUT`, `DESK_AUTOSAVE_DIR`, `DESK_CONFIG_DIR` |
 | Forbidden | **No `.env` / `.env.example`** — desk-proxy has no credentials |
 
-Shots → `/tmp/desk-proxy-shots/` · Autosave → `/tmp/desk-proxy-autosave/` · HITL timeout default **600s**.
+Shots → `/var/tmp/desk-proxy-shots/` · Autosave → `/var/tmp/desk-proxy-autosave/` · HITL timeout default **600s**.
 
 ---
 
@@ -141,7 +141,7 @@ desk-proxy do screen-find '{"query":"Save"}'
 desk-proxy do mouse-click '{"x":400,"y":300,"button":"left","clicks":1}'
 
 # OCR an existing PNG (no recapture)
-desk-proxy do screen-ocr '{"path":"/tmp/desk-proxy-shots/ocr_probe.png"}'
+desk-proxy do screen-ocr '{"path":"/var/tmp/desk-proxy-shots/ocr_probe.png"}'
 
 # Type into focused window
 desk-proxy do keyboard-type '{"text":"hello from desk-proxy","delay_ms":12}'
@@ -165,7 +165,7 @@ Envelope shape:
 | `admin doctor` | Tools + portal + config health (`ok` + `issues[]`) |
 | `admin status` | Screen + config + tools + resolved display env |
 | `admin setup` | Create `~/.config/desk-proxy/` + default `config.json` |
-| `admin purge` | Wipe config dir (shots under `/tmp` kept) |
+| `admin purge` | Wipe config dir (shots under `/var/tmp` kept) |
 
 Admin is **always JSON**. Wrong flags → exit 2.
 
